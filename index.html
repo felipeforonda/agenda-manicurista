@@ -4,42 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agenda para manicuristas</title>
+<link rel="stylesheet" href="styles.css">
 <meta name="claude:search" content="Agenda de citas para manicuristas pensada para tablet y celular. Tiene un tablero semanal, citas con duración ajustable según la dificultad, recordatorios y confirmaciones por WhatsApp, clientas, servicios que ella misma agrega y cuentas de lo cobrado por día, semana, mes y año, con copia de seguridad. Tonos de esmalte vino y rosa, con navegación inferior como una app de reservas o turnos para salón de uñas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf1ef,#1a0f12);--card:light-dark(#ffffff,#2a191e);--ink:light-dark(#2b1117,#f6e7ea);--soft:light-dark(#7a5a61,#c9a9b0);--wine:light-dark(#8c1d3d,#e0577e);--wineb:#8c1d3d;--rose:light-dark(#f6d5d9,#4a2630);--coral:light-dark(#d9482e,#ff8a6f);--line:light-dark(#ecd6d9,#3d262d);--ok:light-dark(#2f7d4f,#6fd39a);--warn:light-dark(#b7791f,#f0c060)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
-h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
-button,input,select,textarea{font:inherit;font-size:16px}
-button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 14px;background:var(--rose);color:var(--ink);font-weight:700}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.hide{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
 </head>
 <body>
-<style>
-header{background:var(--wineb);color:#fff;padding:16px max(16px,4vw) 14px}
-header .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;max-width:1180px;margin:0 auto}
-header h1{font-size:clamp(26px,5vw,36px)}
-header p{margin:2px 0 0;color:#f6d5d9;font-size:14px}
-header .demo{font-size:13px;background:#ffffff26;border-radius:999px;padding:4px 10px}
-main{flex:1;overflow-y:auto;padding:16px max(16px,4vw) 130px}
-.wrap{max-width:1180px;margin:0 auto}
-.sec{font-size:clamp(22px,4vw,28px);margin:2px 0 12px}
-.note{font-size:13px;color:var(--soft);margin:8px 0 0}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
-.panel h3{font-size:19px;margin-bottom:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
-.stat{background:var(--card);border-radius:16px;padding:12px;border:1px solid var(--line)}
-.stat b{display:block;font-family:Outfit,sans-serif;font-size:clamp(20px,4vw,26px);color:var(--wine)}
-.stat span{font-size:13px;color:var(--soft)}
-.wa{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border-radius:10px;background:#25d366;color:#08331a;font-weight:700;text-decoration:none;font-size:14px}
-</style>
 <header><div class="top">
   <div><h1>Uñas de Valeria</h1><p>Tu agenda, tus clientas y tu plata en un solo lugar</p></div>
   <span class="demo">Versión 3.2 · datos de ejemplo</span>
@@ -47,29 +17,6 @@ main{flex:1;overflow-y:auto;padding:16px max(16px,4vw) 130px}
 
 <main><div class="wrap">
 
-<style>
-.daybar{display:flex;align-items:center;gap:8px;margin-bottom:14px}
-.daybar h2{flex:1;font-size:clamp(22px,4vw,28px)}
-.daybar button{width:44px;padding:0;font-size:20px}
-.hoygrid{display:grid;gap:14px}
-@media(min-width:900px){.hoygrid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}}
-.cita{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px;border-left:6px solid var(--warn)}
-.cita.confirmada{border-left-color:var(--ok)}.cita.atendida{border-left-color:var(--wine)}.cita.noshow,.cita.cancelada{border-left-color:var(--soft);opacity:.65}
-.cita .h{font-family:Outfit,sans-serif;font-weight:700;font-size:19px;line-height:1.15}
-.cita .h small{display:block;font-size:13px;color:var(--soft);font-family:"Nunito Sans",sans-serif;font-weight:600}
-.cita .n{font-weight:700;font-size:17px}
-.cita .s{color:var(--soft);font-size:14px}
-.chip{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;margin-top:4px;background:var(--rose)}
-.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.acts button{min-height:40px;font-size:14px;padding:0 12px;border-radius:10px}
-.free{border:2px dashed var(--line);border-radius:14px;padding:8px 12px;margin-bottom:10px;color:var(--soft);font-size:14px;font-weight:600}
-.rem{border-bottom:1px solid var(--line);padding:10px 0}
-.rem:last-child{border:0}
-.rem .n{font-weight:700}
-.rem .w{font-size:14px;color:var(--soft)}
-.rem.due .w{color:var(--coral);font-weight:700}
-.empty{text-align:center;color:var(--soft);padding:30px 10px;background:var(--card);border-radius:18px;border:1px dashed var(--line)}
-</style>
 <section id="v-hoy">
   <div class="daybar">
     <button id="prev" aria-label="Día anterior">‹</button>
@@ -89,22 +36,6 @@ main{flex:1;overflow-y:auto;padding:16px max(16px,4vw) 130px}
   </div>
 </section>
 
-<style>
-.wkbar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.wkbar h2{flex:1}
-.wkbar button{min-width:44px}
-.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,82%);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-@media(min-width:900px){.board{grid-auto-flow:row;grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible}}
-.col{scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px}
-.col.today{border:2px solid var(--wine)}
-.col h3{font-size:17px}
-.col .tot{font-size:13px;color:var(--soft);font-weight:700;margin-bottom:4px}
-.blk{display:block;width:100%;text-align:left;border-radius:10px;padding:6px 8px;background:var(--rose);font-weight:600;font-size:13px;line-height:1.3;min-height:44px;border-left:4px solid var(--warn)}
-.blk.confirmada{border-left-color:var(--ok)}.blk.atendida{border-left-color:var(--wine)}.blk.noshow,.blk.cancelada{opacity:.5;text-decoration:line-through}
-.blk b{display:block;font-size:13px}
-.wksum{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-weight:700}
-.wksum span{color:var(--wine)}
-</style>
 <section id="v-semana" class="hide">
   <div class="wkbar">
     <button id="wprev" aria-label="Semana anterior">‹</button>
@@ -116,43 +47,12 @@ main{flex:1;overflow-y:auto;padding:16px max(16px,4vw) 130px}
   <p class="note">Como tu tablero, pero sin borrar: las semanas pasadas quedan guardadas. Toca una cita para abrir ese día.</p>
 </section>
 
-<style>
-.search{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;margin-bottom:12px}
-.cls{display:grid;gap:8px}
-@media(min-width:900px){.cls{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.cl{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
-.av{width:44px;height:44px;border-radius:50%;background:var(--rose);color:var(--wine);display:grid;place-items:center;font-weight:700;font-family:Outfit,sans-serif}
-.cl .n{font-weight:700}.cl .s{font-size:13px;color:var(--soft)}
-</style>
 <section id="v-clientas" class="hide">
   <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><h2 class="sec" style="flex:1;margin:0">Clientas</h2><button id="addCl">+ Clienta</button></div>
   <input id="q" class="search" placeholder="Buscar por nombre o teléfono" aria-label="Buscar clienta">
   <div class="cls" id="clist"></div>
 </section>
 
-<style>
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.tabs button[aria-pressed=true]{background:var(--wineb);color:#fff}
-.per{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.per h2{flex:1;font-size:clamp(20px,4vw,26px)}
-.per button{width:44px;padding:0;font-size:20px}
-.big{background:var(--wineb);color:#fff;border-radius:20px;padding:18px;margin-bottom:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.big span{color:#f6d5d9;font-size:14px}
-.big b{display:block;font-family:Outfit,sans-serif;font-size:clamp(26px,6vw,40px);line-height:1.05}
-.bars .r{display:grid;grid-template-columns:72px minmax(0,1fr) 96px;gap:10px;align-items:center;margin-bottom:8px;font-size:14px}
-.bars .bar{height:14px;background:var(--rose);border-radius:99px;overflow:hidden}
-.bars .bar i{display:block;height:100%;background:var(--coral);border-radius:99px}
-.bars b{text-align:right}
-.cajagrid{display:grid;gap:14px}
-@media(min-width:900px){.cajagrid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
-.gf{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}
-.gf input,.gf select,.inp{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;width:100%}
-.gl{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
-.gl button{min-height:36px;font-size:13px;padding:0 10px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
-th:first-child,td:first-child{text-align:left}
-</style>
 <section id="v-caja" class="hide">
   <div class="tabs" role="group" aria-label="Periodo">
     <button data-p="dia">Día</button><button data-p="semana">Semana</button><button data-p="mes" aria-pressed="true">Mes</button><button data-p="anio">Año</button>
@@ -177,17 +77,6 @@ th:first-child,td:first-child{text-align:left}
   </div>
 </section>
 
-<style>
-.sv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
-.sv .nm{grid-column:1/-1}.sv.off{opacity:.55}.sv button{min-height:44px;font-size:14px}
-.sv input{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
-.sv label,.cfg label{font-size:13px;color:var(--soft);display:block;font-weight:700}
-.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
-.ajgrid{display:grid;gap:14px}
-@media(min-width:900px){.ajgrid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
-.warnb{background:var(--rose);border-radius:14px;padding:10px 14px;font-weight:700;margin-bottom:12px}
-</style>
 <section id="v-ajustes" class="hide">
   <h2 class="sec">Ajustes</h2>
   <div class="warnb hide" id="bkwarn">Hace más de 7 días que no haces copia de seguridad. Hazla abajo: toma 10 segundos.</div>
@@ -228,28 +117,6 @@ textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid var(--li
 
 </div></main>
 
-<style>
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
-nav button{background:none;border-radius:0;min-height:58px;font-size:13px;color:var(--soft);font-weight:700;padding:0 2px}
-nav button[aria-current=page]{color:var(--wine);box-shadow:inset 0 3px 0 var(--wine)}
-.fab{position:fixed;right:max(16px,4vw);bottom:76px;z-index:6;background:var(--coral);color:#fff;border-radius:999px;min-height:56px;padding:0 22px;font-size:17px;box-shadow:0 8px 20px #0003}
-dialog{border:0;border-radius:22px;padding:0;width:min(500px,94vw);background:var(--card);color:var(--ink);max-height:92vh}
-dialog::backdrop{background:#1a0f12aa}
-dialog form{padding:20px;display:grid;gap:12px}
-dialog h3{font-size:22px}
-dialog label{font-size:14px;font-weight:700;display:grid;gap:4px}
-dialog input,dialog select{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.slots{display:flex;flex-wrap:wrap;gap:6px}
-.slots button{min-height:38px;font-size:14px;padding:0 10px;border-radius:10px}
-.slots .lab{font-size:13px;color:var(--soft);width:100%;font-weight:700}
-.err{color:var(--coral);font-weight:700;font-size:14px;min-height:1em;margin:0}
-.fin{font-size:14px;color:var(--soft);margin:0;font-weight:600}
-.btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.pri{background:var(--wineb);color:#fff}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:144px;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;display:flex;gap:12px;align-items:center;z-index:9;font-weight:600;max-width:92vw}
-.toast button{min-height:36px;background:var(--coral);color:#fff}
-</style>
 <button class="fab" id="fab">+ Nueva cita</button>
 <nav aria-label="Secciones">
   <button data-v="hoy" aria-current="page">Hoy</button>
