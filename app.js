@@ -383,6 +383,7 @@
       fcl.innerHTML='<option value="">Escoge una clienta</option><option value="new">+ Clienta nueva</option>'+S.cl.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(c=>'<option value="'+c.id+'">'+esc(c.n)+'</option>').join('');
       fsv.innerHTML=S.sv.filter(s=>!s.off).map(s=>'<option value="'+s.id+'">'+esc(s.n)+' · '+money(s.p)+'</option>').join('');
       setDur((S.sv.find(s=>!s.off)||S.sv[0]).d);
+      $('ffe').min=today();
       $('ffe').value=view==='hoy'&&sel>=today()?sel:today();
       if($('ffe').value===today()&&!libres(today(),+fdu.value).length)$('ffe').value=addDays(today(),1);
       $('nuevaCl').classList.add('hide');$('fnom').value='';$('ftel').value='';$('ferr').textContent='';
@@ -402,6 +403,8 @@
       if(!c){err.textContent='Escoge la clienta.';return}
       if(c==='new'){const n=$('fnom').value.trim(),t=$('ftel').value.replace(/\D/g,'');if(!n||t.length<10){err.textContent='Escribe el nombre y un celular de 10 dígitos.';return}}
       if(!f||!h){err.textContent='Pon fecha y hora.';return}
+      if(f<today()){err.textContent='Esa fecha ya pasó. Escoge hoy o un día futuro.';return}
+if(f===today()&&toMin(h)<nowMin()){err.textContent='Esa hora de hoy ya pasó. Escoge una hora más tarde.';return}
       const ini=toMin(h),fin=ini+d;
       const cr=ocupado(f).find(([a,b])=>ini<b&&a<fin);
       if(cr){err.textContent='Se cruza con '+cli(cr[2].c).n+' ('+hora12(cr[2].h)+' a '+hora12(toH(cr[1]))+'). Escoge una de las horas libres.';return}
